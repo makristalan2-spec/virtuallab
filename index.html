@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIRTUAL LAB MULTIMEDIA: USABILITY TESTING &amp; COPYRIGHT</title>
+  <style>
+    :root {
+      --navy-900: #0b1f3a;
+      --navy-800: #0f294a;
+      --navy-700: #163a66;
+      --cyan-600: #0284c7;
+      --cyan-500: #00a8cc;
+      --cyan-100: #e0f7fc;
+      --cyan-50: #f0fbff;
+      --bg-app: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 74, 0.08);
+      --shadow-md: 0 6px 18px rgba(15, 41, 74, 0.08);
+      --sidebar-w: 280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--cyan-600);
+      font-weight: 500;
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--navy-800);
+      outline: 2px solid var(--cyan-500);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--cyan-500);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 3px solid var(--cyan-500);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.7rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(0, 168, 204, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .timer-box {
+      background: rgba(11, 31, 58, 0.65);
+      border: 1px solid rgba(0, 168, 204, 0.55);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .timer-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #67e8f9;
+    }
+
+    .btn-sm {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Layout */
+    .shell {
+      display: flex;
+      min-height: calc(100vh - 64px);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--navy-800);
+      color: #e2e8f0;
+      padding: 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .student-mini-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .student-mini-card strong {
+      color: #ffffff;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+      color: #bae6fd;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan-500), #38bdf8);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn.active {
+      background: rgba(0, 168, 204, 0.2);
+      border-color: var(--cyan-500);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.done .nav-badge {
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 3rem;
+      max-width: 1120px;
+    }
+
+    /* Toast / Alert Banner */
+    .toast-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--cyan-600);
+      background: var(--cyan-50);
+      color: var(--navy-900);
+      font-size: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    .toast-banner.success {
+      background: var(--success-bg);
+      border-left-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .toast-banner.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* Cards & Sections */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 65%, #0b4f6c 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-md);
+      border-bottom: 4px solid var(--cyan-500);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      color: #e0f2fe;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hero-card h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.45rem;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: #e2e8f0;
+      max-width: 72ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      margin: 0 0 0.75rem;
+      color: var(--navy-800);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--navy-800);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--cyan-600);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-navy {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-900);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy-800);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: var(--cyan-600);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--navy-800);
+      border: 0;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--cyan-50);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 1rem;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    .likert-group {
+      display: inline-flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .likert-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.25rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .likert-opt input {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .tag-item {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--cyan-100);
+      color: var(--navy-800);
+    }
+
+    /* Score Display */
+    .score-box {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .score-num {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #67e8f9;
+      line-height: 1.1;
+    }
+
+    .meter-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--cyan-500);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Feedback Boxes */
+    .feedback-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .notice-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .quiz-option:hover {
+      background: var(--cyan-50);
+      border-color: var(--cyan-500);
+    }
+
+    .quiz-option input {
+      margin-top: 0.2rem;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .step-chip.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .step-chip.pending {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        bottom: 0;
+        z-index: 35;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        overflow-y: auto;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .topbar, .sidebar, .toast-banner, .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .main-content {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card, .hero-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="btnMenuToggle" aria-expanded="false" aria-controls="sidebarNav">
+        &#9776; Menu
+      </button>
+      <div>
+        <h1 class="brand-title">VIRTUAL LAB MULTIMEDIA: USABILITY TESTING &amp; COPYRIGHT</h1>
+        <p class="brand-sub">Mata Kuliah Multimedia &bull; Semester 7 &bull; Informatika &bull; Durasi 50 Menit</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="timer-box" aria-label="Pengatur waktu sesi 50 menit">
+        <span>Sisa Waktu:</span>
+        <span class="timer-val" id="timerDisplay">50:00</span>
+        <button type="button" class="btn-sm" id="btnTimerToggle" aria-label="Jeda atau lanjutkan timer">Jeda</button>
+        <button type="button" class="btn-sm" id="btnTimerReset" aria-label="Reset timer 50 menit">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebarNav" aria-label="Navigasi Laboratorium Virtual">
+      <div class="student-mini-card" id="sidebarIdentity">
+        <strong id="miniName">Belum Diisi</strong>
+        <span id="miniMeta">NIM: - &bull; Kelompok: -</span>
+        <div style="margin-top:0.35rem; color:#bae6fd;">Multimedia &bull; Sem. 7 &bull; 50 Menit</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Kemajuan Praktikum</span>
+          <span id="progressText">0/7 Tahap (0%)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarEl">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <ul class="nav-list" role="menu">
+        <li><button type="button" class="nav-btn active" data-route="beranda" role="menuitem"><span>1. Beranda</span><span class="nav-badge" id="badge-beranda">0-5m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="materi-sus" role="menuitem"><span>2. Materi SUS</span><span class="nav-badge" id="badge-materi-sus">5-12m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="simulasi-sus" role="menuitem"><span>3. Simulasi SUS</span><span class="nav-badge" id="badge-simulasi-sus">12-25m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="hak-cipta" role="menuitem"><span>4. Laboratorium Hak Cipta</span><span class="nav-badge" id="badge-hak-cipta">25-35m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="lkm" role="menuitem"><span>5. LKM</span><span class="nav-badge" id="badge-lkm">35-43m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="kuis" role="menuitem"><span>6. Kuis</span><span class="nav-badge" id="badge-kuis">43-48m</span></button></li>
+        <li><button type="button" class="nav-btn" data-route="hasil" role="menuitem"><span>7. Hasil Praktikum</span><span class="nav-badge" id="badge-hasil">48-50m</span></button></li>
+      </ul>
+
+      <div class="notice-warn" style="margin-top:auto; font-size:0.78rem;">
+        Data disimpan sementara di penyimpanan lokal peramban (<em>localStorage</em>) dan dapat hilang jika data peramban dibersihkan atau perangkat berganti.
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent" tabindex="-1">
+      <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+        <span id="toastMessage"></span>
+        <button type="button" class="btn-sm" style="color:inherit; border-color:currentColor;" id="btnToastClose">Tutup</button>
+      </div>
+
+      <!-- 1. BERANDA -->
+      <section id="sec-beranda" class="page-section active" aria-labelledby="title-beranda">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Mata Kuliah: Multimedia</span>
+            <span class="pill">Semester 7 &bull; Informatika</span>
+            <span class="pill">Durasi: 50 Menit</span>
+          </div>
+          <h2 id="title-beranda">Laboratorium Virtual Pengujian Usability dengan System Usability Scale (SUS) dan Penerapan Hak Cipta Digital</h2>
+          <p>Lingkungan praktik interaktif untuk mengevaluasi persepsi kegunaan antarmuka menggunakan instrumen SUS, menganalisis kepatuhan hak cipta dan lisensi aset multimedia, mengisi LKM digital, serta menyusun laporan praktikum.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnStartLab">Mulai Praktikum</button>
+            <button type="button" class="btn btn-outline" id="btnJumpHasil">Lihat Hasil Praktikum</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Identitas Mahasiswa Praktikum</h3>
+          <form id="identityForm" class="form-grid">
+            <div class="field">
+              <label for="inpNama">Nama Mahasiswa *</label>
+              <input type="text" id="inpNama" placeholder="Contoh: Nadia Pratama" required />
+            </div>
+            <div class="field">
+              <label for="inpNim">NIM *</label>
+              <input type="text" id="inpNim" placeholder="Contoh: 2211500123" required />
+            </div>
+            <div class="field">
+              <label for="inpKelompok">Kelas / Kelompok *</label>
+              <input type="text" id="inpKelompok" placeholder="Contoh: IF-7A / Kelompok 02" required />
+            </div>
+            <div class="field">
+              <label for="inpMatkul">Mata Kuliah</label>
+              <input type="text" id="inpMatkul" value="Multimedia (Semester 7)" readonly />
+            </div>
+            <div class="field">
+              <label for="inpTanggal">Tanggal Praktikum</label>
+              <input type="date" id="inpTanggal" />
+            </div>
+          </form>
+          <div class="btn-row">
+            <button type="button" class="btn btn-navy" id="btnSaveIdentity">Simpan Identitas</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Tujuan Pembelajaran (50 Menit)</h3>
+            <ol style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.35rem; font-size:0.92rem;">
+              <li>Menjelaskan pengertian, fungsi, dan kegunaan System Usability Scale (SUS).</li>
+              <li>Mengenali 10 pernyataan standar instrumen SUS.</li>
+              <li>Melakukan simulasi pengujian usability terhadap aplikasi atau situs web.</li>
+              <li>Menghitung skor SUS dengan benar menggunakan skala Likert 1–5.</li>
+              <li>Menafsirkan skor SUS secara hati-hati dan memahami bahwa skor bukan persentase.</li>
+              <li>Menjelaskan pengertian, prinsip dasar, dan pentingnya hak cipta dalam karya multimedia digital.</li>
+              <li>Mengidentifikasi penggunaan gambar, musik, video, ikon, dan font yang berpotensi melanggar hak cipta.</li>
+              <li>Menyusun rekomendasi perbaikan usability dan penggunaan aset digital yang legal.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>Petunjuk Penggunaan Laboratorium</h3>
+            <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:0.45rem; font-size:0.92rem;">
+              <li>Isi identitas mahasiswa terlebih dahulu agar otomatis tersinkronisasi ke LKM dan Laporan Praktikum.</li>
+              <li>Ikuti urutan tahapan sesuai alokasi waktu 50 menit; navigasi samping memungkinkan perpindahan antar-modul kapan saja.</li>
+              <li>Pada <strong>Simulasi SUS</strong> dan <strong>Kuis</strong>, lengkapi seluruh butir sebelum menekan tombol hitung/penilaian.</li>
+              <li>Simpan isian LKM secara berkala dan gunakan fitur cetak peramban untuk menyimpan laporan sebagai PDF.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Rancangan Waktu &amp; Tahapan Kegiatan (50 Menit)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Durasi</th>
+                  <th>Tahapan Kegiatan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MODUL MATERI SUS -->
+      <section id="sec-materi-sus" class="page-section" aria-labelledby="title-materi-sus">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 2 &bull; Estimasi 5–12 Menit (7 Menit)</span>
+          </div>
+          <h2 id="title-materi-sus">Modul Materi System Usability Scale (SUS)</h2>
+          <p>Pelajari konsep dasar instrumen SUS, skala Likert 1–5, 10 pernyataan standar, rumus perhitungan ganjil/genap, serta prinsip interpretasi skor secara kontekstual.</p>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" data-acc="acc-pengertian">
+            <span>A. Pengertian dan Fungsi SUS</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="accordion-panel open" id="acc-pengertian">
+            <p><strong>System Usability Scale (SUS)</strong> adalah instrumen kuesioner standar berisi <strong>10 pernyataan</strong> untuk memperoleh ukuran persepsi <em>usability</em> suatu sistem, produk, atau layanan. Responden menilai setiap pernyataan menggunakan <strong>skala Likert 1–5</strong>.</p>
+            <p><strong>Fungsi utama SUS:</strong></p>
+            <ul>
+              <li>Mengukur persepsi <em>usability</em> secara ringkas dan cepat.</li>
+              <li>Membantu mengevaluasi kemudahan penggunaan sistem.</li>
+              <li>Mengidentifikasi kebutuhan evaluasi lanjutan dan perbaikan antarmuka.</li>
+              <li>Membandingkan hasil evaluasi dalam konteks sistem atau iterasi yang sesuai.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" data-acc="acc-skala">
+            <span>B. Skala Jawaban Likert 1–5</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="accordion-panel open" id="acc-skala">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nilai</th>
+                    <th>Makna Skala</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1</strong></td><td>Sangat Tidak Setuju</td></tr>
+                  <tr><td><strong>2</strong></td><td>Tidak Setuju</td></tr>
+                  <tr><td><strong>3</strong></td><td>Netral</td></tr>
+                  <tr><td><strong>4</strong></td><td>Setuju</td></tr>
+                  <tr><td><strong>5</strong></td><td>Sangat Setuju</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" data-acc="acc-pernyataan">
+            <span>C. Sepuluh Pernyataan Standar SUS &amp; Preview Skala</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="accordion-panel open" id="acc-pernyataan">
+            <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">Pernyataan bernomor ganjil berarah positif dan pernyataan bernomor genap berarah negatif (label penanda tidak menunjukkan jawaban yang diharapkan).</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Pernyataan SUS (Bahasa Indonesia)</th>
+                    <th>Arah Item</th>
+                    <th>Contoh Skala (1–5)</th>
+                  </tr>
+                </thead>
+                <tbody id="materiSusTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" data-acc="acc-rumus">
+            <span>D. Rumus Perhitungan &amp; Interpretasi Kritis Skor SUS</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="accordion-panel open" id="acc-rumus">
+            <div class="grid-2">
+              <div>
+                <h4 style="margin:0 0 0.4rem; color:var(--navy-800);">Rumus Kontribusi &amp; Skor Akhir</h4>
+                <ul>
+                  <li><strong>Pernyataan ganjil (1, 3, 5, 7, 9):</strong> <code>Kontribusi = jawaban - 1</code></li>
+                  <li><strong>Pernyataan genap (2, 4, 6, 8, 10):</strong> <code>Kontribusi = 5 - jawaban</code></li>
+                  <li><strong>Skor akhir SUS:</strong> <code>(Jumlah seluruh kontribusi skor) &times; 2,5</code></li>
+                  <li><strong>Rentang skor:</strong> <strong>0–100</strong>.</li>
+                </ul>
+                <div class="notice-warn">
+                  <strong>Catatan penting:</strong> Skor SUS <strong>bukan persentase</strong> keberhasilan tugas dan tidak secara langsung menunjukkan persentase pengguna yang puas.
+                </div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 0.4rem; color:var(--navy-800);">Panduan Interpretasi Kontekstual</h4>
+                <p style="margin-top:0; font-size:0.9rem;">Skor sekitar <strong>68</strong> sering digunakan sebagai tolok ukur rata-rata umum dalam literatur SUS, tetapi <strong>bukan batas universal</strong> untuk semua sistem.</p>
+                <ul style="font-size:0.9rem;">
+                  <li><strong>&ge; 80,3:</strong> Sangat baik / sangat dapat diterima dalam acuan umum (tetap cek konteks).</li>
+                  <li><strong>68–80,2:</strong> Di atas acuan rata-rata umum; masih ada peluang perbaikan spesifik.</li>
+                  <li><strong>51–67,9:</strong> Di bawah acuan rata-rata umum; perlu evaluasi dan perbaikan antarmuka.</li>
+                  <li><strong>&lt; 51:</strong> Perlu perhatian serius dan pengujian usability lebih mendalam.</li>
+                </ul>
+                <p style="margin-bottom:0; font-size:0.88rem; color:var(--text-muted);">Selalu kaitkan skor dengan konteks tugas, karakteristik responden, dan temuan kualitatif.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-next="simulasi-sus">Lanjut ke Simulasi SUS &rarr;</button>
+        </div>
+      </section>
+
+      <!-- 3. LABORATORIUM SIMULASI SUS -->
+      <section id="sec-simulasi-sus" class="page-section" aria-labelledby="title-simulasi-sus">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 3 &bull; Estimasi 12–25 Menit (13 Menit)</span>
+            <span class="pill">Studi Kasus: Kampus Digital</span>
+          </div>
+          <h2 id="title-simulasi-sus">Laboratorium Simulasi SUS — Aplikasi "Kampus Digital"</h2>
+          <p>Sebuah universitas mengembangkan aplikasi <strong>Kampus Digital</strong> untuk mahasiswa (fitur login, melihat jadwal kuliah, melihat nilai, mengunduh materi, dan mengakses informasi akademik). Sebagian mahasiswa menyatakan aplikasi mudah digunakan, tetapi sebagian lainnya mengalami kesulitan menemukan menu nilai dan mengunduh materi.</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+            <h3 style="margin:0;">Mode Simulasi &amp; Pengisian 10 Pernyataan SUS</h3>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-navy" id="btnModeLatihan" aria-pressed="true">Mode Latihan</button>
+              <button type="button" class="btn btn-outline" id="btnModeContoh" aria-pressed="false">Mode Contoh</button>
+            </div>
+          </div>
+
+          <div class="notice-warn" id="exampleNotice" style="display:none; margin-bottom:0.85rem;">
+            <strong>Keterangan Mode Contoh:</strong> Jawaban yang ditampilkan merupakan <strong>data simulasi</strong> untuk pembelajaran, bukan hasil penelitian nyata.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Pernyataan</th>
+                  <th>Jenis</th>
+                  <th>Jawaban (1–5)</th>
+                  <th>Kontribusi</th>
+                </tr>
+              </thead>
+              <tbody id="simSusTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnHitungSus">Hitung Skor SUS</button>
+            <button type="button" class="btn btn-outline" id="btnUlangiSus">Ulangi Simulasi</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="susResultArea">
+          <div class="score-box">
+            <div style="font-size:0.85rem; color:#bae6fd; font-weight:600;">SKOR AKHIR SUS (RENTANG 0–100)</div>
+            <div class="score-num" id="susScoreDisplay">-</div>
+            <div class="meter-track">
+              <div class="meter-fill" id="susMeterFill"></div>
+            </div>
+            <div id="susSumDetail" style="font-size:0.86rem; color:#e2e8f0;">Jumlah kontribusi: - &times; 2,5 = -</div>
+            <p id="susInterpretationText" style="margin:0.25rem 0 0; font-size:0.92rem;">Klik "Hitung Skor SUS" setelah seluruh 10 pernyataan terisi.</p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <h3>3 Rekomendasi Perbaikan Usability</h3>
+            <p style="margin-top:0; font-size:0.88rem; color:var(--text-muted);">Susun tiga rekomendasi perbaikan antarmuka/alur navigasi yang relevan dengan kasus Kampus Digital (misalnya navigasi menu Nilai dan Unduh Materi):</p>
+            <div class="field" style="margin-bottom:0.6rem;">
+              <label for="rec1">Rekomendasi 1</label>
+              <input type="text" id="rec1" placeholder="Contoh: Menempatkan menu Nilai dan Materi Kuliah secara jelas di navigasi utama/beranda." />
+            </div>
+            <div class="field" style="margin-bottom:0.6rem;">
+              <label for="rec2">Rekomendasi 2</label>
+              <input type="text" id="rec2" placeholder="Contoh: Menambahkan ikon berlabel teks dan fitur pencarian/filter mata kuliah saat mengunduh materi." />
+            </div>
+            <div class="field">
+              <label for="rec3">Rekomendasi 3</label>
+              <input type="text" id="rec3" placeholder="Contoh: Melakukan pengujian kegunaan lanjutan bersama mahasiswa pada alur pengunduhan berkas." />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-navy" id="btnSaveSusToLkm">Simpan Hasil ke LKM</button>
+              <button type="button" class="btn btn-outline" data-next="hak-cipta">Lanjut ke Hak Cipta &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LABORATORIUM HAK CIPTA DIGITAL -->
+      <section id="sec-hak-cipta" class="page-section" aria-labelledby="title-hak-cipta">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 4 &bull; Estimasi 25–35 Menit (10 Menit)</span>
+            <span class="pill">UU No. 28 Tahun 2014 &bull; Creative Commons</span>
+          </div>
+          <h2 id="title-hak-cipta">Laboratorium Hak Cipta Digital dalam Produksi Multimedia</h2>
+          <p>Pahami hak cipta, lisensi penggunaan, atribusi, domain publik, lisensi Creative Commons, serta praktik penggunaan aset multimedia yang sah dan dapat dipertanggungjawabkan.</p>
+        </div>
+
+        <div class="card">
+          <h3>Ringkasan Konsep Hak Cipta &amp; Lisensi Digital</h3>
+          <div class="grid-2" style="font-size:0.92rem;">
+            <div>
+              <p style="margin-top:0;"><strong>Pengertian &amp; Pentingnya:</strong> Hak cipta adalah hak eksklusif pencipta yang timbul otomatis berdasarkan prinsip deklaratif setelah suatu ciptaan diwujudkan dalam bentuk nyata. Menghormati pencipta dan pemegang hak cipta menjaga etika akademik/profesional serta menghindari sengketa hukum.</p>
+              <p><strong>Aset Digital Multimedia:</strong> Foto, ilustrasi, musik, video, <em>font</em>, ikon, animasi, dan kode program.</p>
+              <p style="margin-bottom:0;"><strong>Perbedaan Kunci:</strong> <em>Hak cipta</em> adalah hak eksklusif; <em>lisensi penggunaan</em> adalah izin/ketentuan memakai karya; <em>atribusi</em> adalah pencantuman kredit pencipta; <em>domain publik</em> adalah karya yang hak ciptanya telah berakhir atau dilepaskan ke ranah publik sesuai ketentuan.</p>
+            </div>
+            <div>
+              <p style="margin-top:0;"><strong>Lisensi Creative Commons (CC):</strong></p>
+              <ul style="margin-top:0;">
+                <li><strong>CC BY:</strong> Boleh dipakai, diubah, dan didistribusikan (termasuk komersial jika diizinkan oleh kombinasi) dengan <strong>atribusi</strong>.</li>
+                <li><strong>CC BY-SA:</strong> Memerlukan atribusi dan karya turunan memakai lisensi yang sama (<em>ShareAlike</em>).</li>
+                <li><strong>CC BY-NC:</strong> Memerlukan atribusi dan <strong>non-komersial</strong> saja.</li>
+                <li><strong>CC BY-ND:</strong> Memerlukan atribusi dan <strong>tanpa karya turunan</strong> (<em>NoDerivatives</em>).</li>
+                <li><strong>CC0:</strong> Pelepasan hak semaksimal mungkin ke ranah publik (tetap periksa keaslian/otoritas pengunggah dan aturan setempat).</li>
+              </ul>
+              <p style="margin-bottom:0;"><strong>UU No. 28 Tahun 2014 tentang Hak Cipta:</strong> Mengatur hak moral, hak ekonomi, perlindungan ciptaan, dan ketentuan penggunaan di Indonesia. <strong>Atribusi saja tidak otomatis membuat penggunaan menjadi legal</strong>; izin/dasar sah, syarat lisensi, tujuan penggunaan, dan hukum tetap harus diperiksa. Tidak semua karya di internet bebas digunakan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Simulasi Kasus: Produksi Video Promosi Kampus</h3>
+          <p style="margin-top:0; font-size:0.92rem;">Seorang mahasiswa membuat <strong>video promosi kampus</strong> menggunakan 6 aset berikut. Pilih tindakan paling tepat pada tiap kartu lalu klik <strong>"Periksa Jawaban"</strong>.</p>
+          <div id="copyrightCasesContainer" style="display:flex; flex-direction:column; gap:1rem;"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-next="lkm">Lanjut ke LKM &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. LEMBAR KERJA MAHASISWA (LKM) -->
+      <section id="sec-lkm" class="page-section" aria-labelledby="title-lkm">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 5 &bull; Estimasi 35–43 Menit (8 Menit)</span>
+          </div>
+          <h2 id="title-lkm">Lembar Kerja Mahasiswa (LKM) Digital</h2>
+          <p>Jawab pertanyaan analisis kasus SUS, analisis hak cipta, dan refleksi pembelajaran. Anda dapat mengimpor hasil dari Simulasi SUS secara langsung.</p>
+        </div>
+
+        <div class="card">
+          <h3>Identitas LKM</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="lkmNama">Nama Mahasiswa</label>
+              <input type="text" id="lkmNama" />
+            </div>
+            <div class="field">
+              <label for="lkmNim">NIM</label>
+              <input type="text" id="lkmNim" />
+            </div>
+            <div class="field">
+              <label for="lkmKelompok">Kelas / Kelompok</label>
+              <input type="text" id="lkmKelompok" />
+            </div>
+            <div class="field">
+              <label for="lkmMatkul">Mata Kuliah</label>
+              <input type="text" id="lkmMatkul" value="Multimedia (Semester 7)" />
+            </div>
+            <div class="field">
+              <label for="lkmTanggal">Tanggal Praktikum</label>
+              <input type="date" id="lkmTanggal" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bagian A — Analisis Kasus SUS</h3>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmA1">1. Apa tujuan penggunaan SUS dalam kasus Kampus Digital?</label>
+            <textarea id="lkmA1"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmA2">2. Apa masalah usability yang ditemukan dalam deskripsi kasus?</label>
+            <textarea id="lkmA2"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmA3">3. Berapa skor SUS yang diperoleh dari jawaban simulasi?</label>
+            <input type="text" id="lkmA3" placeholder="Contoh: 65,0" />
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmA4">4. Apa makna skor tersebut dalam konteks evaluasi?</label>
+            <textarea id="lkmA4"></textarea>
+          </div>
+          <div class="field">
+            <label for="lkmA5">5. Sebutkan tiga rekomendasi perbaikan antarmuka.</label>
+            <textarea id="lkmA5"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bagian B — Analisis Hak Cipta</h3>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmB1">1. Sebutkan aset yang berpotensi menimbulkan masalah hak cipta dalam kasus video promosi kampus.</label>
+            <textarea id="lkmB1"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmB2">2. Apa perbedaan atribusi dengan izin penggunaan?</label>
+            <textarea id="lkmB2"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmB3">3. Bagaimana cara memeriksa lisensi aset digital?</label>
+            <textarea id="lkmB3"></textarea>
+          </div>
+          <div class="field">
+            <label for="lkmB4">4. Sebutkan tiga langkah untuk memastikan aset multimedia digunakan secara legal.</label>
+            <textarea id="lkmB4"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bagian C — Refleksi</h3>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmC1">1. Apa hal terpenting yang dipelajari dari praktikum?</label>
+            <textarea id="lkmC1"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0.85rem;">
+            <label for="lkmC2">2. Bagaimana SUS dapat membantu pengembangan aplikasi yang lebih mudah digunakan?</label>
+            <textarea id="lkmC2"></textarea>
+          </div>
+          <div class="field">
+            <label for="lkmC3">3. Mengapa hak cipta penting dalam proyek multimedia?</label>
+            <textarea id="lkmC3"></textarea>
+          </div>
+
+          <div class="notice-warn" style="margin-top:1rem;">
+            Penyimpanan menggunakan <em>localStorage</em> bersifat lokal di peramban dan dapat hilang jika penyimpanan peramban dibersihkan atau perangkat berganti.
+          </div>
+
+          <div id="lkmCompletenessBox" class="feedback-box"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnSaveLkm">Simpan Jawaban</button>
+            <button type="button" class="btn btn-outline" id="btnCheckLkm">Periksa Kelengkapan</button>
+            <button type="button" class="btn btn-outline" id="btnExportLkmTxt">Ekspor Teks (.txt)</button>
+            <button type="button" class="btn btn-navy" id="btnPrintLkm">Cetak LKM</button>
+            <button type="button" class="btn btn-outline" data-next="kuis">Lanjut ke Kuis &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. KUIS EVALUASI -->
+      <section id="sec-kuis" class="page-section" aria-labelledby="title-kuis">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 6 &bull; Estimasi 43–48 Menit (5 Menit)</span>
+            <span class="pill">10 Soal &bull; Maksimal 100 Poin</span>
+          </div>
+          <h2 id="title-kuis">Kuis Evaluasi: SUS &amp; Hak Cipta Digital</h2>
+          <p>Terdiri atas 5 soal System Usability Scale dan 5 soal Hak Cipta Digital. Setiap jawaban benar bernilai 10 poin. Pembahasan tampil setelah Anda memilih jawaban.</p>
+        </div>
+
+        <div class="card">
+          <div class="form-grid" style="align-items:end;">
+            <div class="field">
+              <label for="passingThreshold">Ambang Batas Kelulusan Dosen (Dapat Dikonfigurasi, 0–100)</label>
+              <input type="number" id="passingThreshold" min="0" max="100" value="70" />
+            </div>
+            <div class="field">
+              <span style="font-size:0.85rem; color:var(--text-muted);">Aturan: 10 soal &times; 10 poin = 100 poin maksimum. Jawaban benar tidak ditampilkan sebelum Anda memilih opsi.</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="quizForm">
+          <div id="quizQuestionsContainer"></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btnSubmitQuiz">Nilai Kuis</button>
+            <button type="button" class="btn btn-outline" id="btnResetQuiz">Ulangi Kuis</button>
+            <button type="button" class="btn btn-outline" data-next="hasil">Lanjut ke Hasil Praktikum &rarr;</button>
+          </div>
+        </form>
+
+        <div id="quizSummaryCard" class="card" style="display:none; margin-top:1rem;">
+          <h3>Rekapitulasi Nilai Kuis</h3>
+          <p id="quizScoreText" style="font-size:1.1rem; font-weight:700; margin:0.25rem 0;"></p>
+          <p id="quizStatusText" style="margin:0.25rem 0 0;"></p>
+        </div>
+      </section>
+
+      <!-- 7. HALAMAN HASIL PRAKTIKUM -->
+      <section id="sec-hasil" class="page-section" aria-labelledby="title-hasil">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="pill">Tahap 7 &bull; Estimasi 48–50 Menit (2 Menit)</span>
+          </div>
+          <h2 id="title-hasil">Hasil Praktikum &amp; Laporan Terpadu</h2>
+          <p>Ringkasan identitas, status penyelesaian seluruh tahap, hasil simulasi SUS, analisis hak cipta, jawaban LKM, nilai kuis, dan refleksi mahasiswa.</p>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" id="btnPrintReport">Cetak Laporan Praktikum</button>
+            <button type="button" class="btn btn-outline" id="btnSavePdfReport">Unduh atau Simpan sebagai PDF</button>
+            <button type="button" class="btn btn-outline" id="btnBackDashboard">Kembali ke Dashboard</button>
+            <button type="button" class="btn btn-navy" id="btnResetAllLab">Ulangi Praktikum</button>
+          </div>
+        </div>
+
+        <div id="reportContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "vlab_mm_sem7_sus_copyright_v1";
+
+      const SUS_ITEMS = [
+        { id: 1, text: "Saya berpikir akan sering menggunakan sistem ini.", positive: true },
+        { id: 2, text: "Saya merasa sistem ini terlalu rumit.", positive: false },
+        { id: 3, text: "Saya merasa sistem ini mudah digunakan.", positive: true },
+        { id: 4, text: "Saya merasa membutuhkan bantuan orang yang memahami sistem ini untuk dapat menggunakan sistem ini.", positive: false },
+        { id: 5, text: "Saya merasa berbagai fungsi dalam sistem ini terintegrasi dengan baik.", positive: true },
+        { id: 6, text: "Saya merasa terlalu banyak ketidakkonsistenan dalam sistem ini.", positive: false },
+        { id: 7, text: "Saya membayangkan kebanyakan orang akan dapat belajar menggunakan sistem ini dengan cepat.", positive: true },
+        { id: 8, text: "Saya merasa sistem ini merepotkan untuk digunakan.", positive: false },
+        { id: 9, text: "Saya merasa percaya diri ketika menggunakan sistem ini.", positive: true },
+        { id: 10, text: "Saya perlu mempelajari banyak hal sebelum dapat mulai menggunakan sistem ini.", positive: false }
+      ];
+
+      // Data simulasi fiktif untuk Mode Contoh saja (bukan hasil penelitian nyata)
+      const EXAMPLE_SUS_ANSWERS = {
+        1: 4, 2: 2, 3: 4, 4: 2, 5: 3, 6: 3, 7: 4, 8: 2, 9: 3, 10: 2
+      };
+
+      const SCALE_LABELS = {
+        1: "Sangat Tidak Setuju",
+        2: "Tidak Setuju",
+        3: "Netral",
+        4: "Setuju",
+        5: "Sangat Setuju"
+      };
+
+      const SCHEDULE_ITEMS = [
+        { route: "beranda", time: "0–5 menit", dur: "5 menit", label: "Orientasi, identitas mahasiswa, dan tujuan pembelajaran" },
+        { route: "materi-sus", time: "5–12 menit", dur: "7 menit", label: "Materi singkat SUS dan rumus perhitungan" },
+        { route: "simulasi-sus", time: "12–25 menit", dur: "13 menit", label: "Praktik pengisian 10 pernyataan dan simulasi perhitungan SUS" },
+        { route: "hak-cipta", time: "25–35 menit", dur: "10 menit", label: "Materi dan analisis kasus hak cipta digital" },
+        { route: "lkm", time: "35–43 menit", dur: "8 menit", label: "Pengisian LKM dan penyusunan rekomendasi" },
+        { route: "kuis", time: "43–48 menit", dur: "5 menit", label: "Kuis evaluasi" },
+        { route: "hasil", time: "48–50 menit", dur: "2 menit", label: "Refleksi, kesimpulan, dan pengumpulan hasil" }
+      ];
+
+      const COPYRIGHT_CASES = [
+        {
+          id: "case1",
+          title: "1. Foto dari internet tanpa mengetahui pemiliknya",
+          options: [
+            { value: "a", label: "Langsung memakai foto tersebut karena sudah muncul di hasil pencarian internet." },
+            { value: "b", label: "Mencari sumber asli/pemegang hak atau mengganti dengan aset berlisensi jelas/milik sendiri, serta mencatat bukti izin." },
+            { value: "c", label: "Memotong bagian watermark saja tanpa meminta izin." }
+          ],
+          correct: "b",
+          rationale: "Karya di internet tidak otomatis bebas digunakan. Tanpa mengetahui hak dan lisensi, penggunaan berisiko melanggar hak cipta.",
+          saferStep: "Gunakan foto buatan sendiri, aset domain publik, atau aset berlisensi terbuka yang jelas dan simpan catatan sumbernya.",
+          refUrl: "https://creativecommons.org/share-your-work/cclicenses/",
+          refText: "Creative Commons — About CC Licenses"
+        },
+        {
+          id: "case2",
+          title: "2. Musik populer yang diunduh dari media sosial",
+          options: [
+            { value: "a", label: "Menggunakan lagu komersial populer tanpa lisensi karena video dibuat di kampus." },
+            { value: "b", label: "Menghindari penggunaan lagu berhak cipta tanpa lisensi yang sesuai; pilih musik berlisensi jelas atau ciptaan asli." },
+            { value: "c", label: "Mempercepat tempo lagu agar sistem otomatis tidak mendeteksi." }
+          ],
+          correct: "b",
+          rationale: "Rekaman suara dan komposisi musik memiliki perlindungan hak cipta dan hak terkait. Mengakali deteksi tidak menjadikannya legal.",
+          saferStep: "Gunakan musik orisinal atau trek audio dengan lisensi yang mengizinkan penggunaan sesuai kebutuhan video.",
+          refUrl: "https://www.dgip.go.id/",
+          refText: "Direktorat Jenderal Kekayaan Intelektual (DJKI)"
+        },
+        {
+          id: "case3",
+          title: "3. Ikon dengan lisensi CC BY",
+          options: [
+            { value: "a", label: "Memakai ikon dengan mencantumkan atribusi sesuai syarat CC BY serta mencatat sumber dan tautan lisensinya." },
+            { value: "b", label: "Memakai ikon tanpa mencantumkan atribusi sama sekali." },
+            { value: "c", label: "Mengklaim ikon tersebut sebagai karya pribadi." }
+          ],
+          correct: "a",
+          rationale: "Lisensi CC BY mensyaratkan atribusi yang layak; tetap pastikan ketentuan lisensi dan konteks penggunaan diperiksa.",
+          saferStep: "Cantumkan nama pencipta/sumber, judul/aset, dan jenis lisensi CC BY pada kredit video atau dokumentasi proyek.",
+          refUrl: "https://creativecommons.org/share-your-work/cclicenses/",
+          refText: "Creative Commons — About CC Licenses"
+        },
+        {
+          id: "case4",
+          title: "4. Foto milik sendiri",
+          options: [
+            { value: "a", label: "Dapat digunakan dengan aman selama tidak melanggar privasi/izin subjek orang atau merek sensitif, serta dicatat sebagai aset pribadi." },
+            { value: "b", label: "Wajib membeli lisensi pihak ketiga untuk foto milik sendiri." },
+            { value: "c", label: "Tidak perlu memperhatikan etika atau persetujuan subjek jika memotret orang lain." }
+          ],
+          correct: "a",
+          rationale: "Sebagai pencipta foto sendiri, Anda memiliki hak cipta atas ciptaan tersebut, namun tetap perhatikan etika, privasi subjek, dan aturan kampus.",
+          saferStep: "Dokumentasikan tanggal pembuatan, status kepemilikan sendiri, dan persetujuan subjek bila menampilkan wajah individu secara menonjol.",
+          refUrl: "https://www.dgip.go.id/",
+          refText: "Direktorat Jenderal Kekayaan Intelektual (DJKI)"
+        },
+        {
+          id: "case5",
+          title: "5. Video dengan lisensi yang membatasi penggunaan komersial",
+          options: [
+            { value: "a", label: "Memeriksa apakah tujuan video promosi kampus termasuk penggunaan non-komersial atau memiliki unsur komersial/promosi berbayar, lalu sesuaikan atau minta izin." },
+            { value: "b", label: "Mengabaikan pembatasan lisensi karena seluruh video diunggah ke internet." },
+            { value: "c", label: "Menghapus catatan lisensi dari berkas video." }
+          ],
+          correct: "a",
+          rationale: "Lisensi yang membatasi penggunaan komersial (seperti NC) menuntut kehati-hatian menilai sifat penggunaan dan syarat lisensi yang berlaku.",
+          saferStep: "Pastikan kesesuaian dengan klausul lisensi atau gunakan aset dengan izin yang sesuai dengan tujuan publikasi.",
+          refUrl: "https://creativecommons.org/share-your-work/cclicenses/",
+          refText: "Creative Commons — About CC Licenses"
+        },
+        {
+          id: "case6",
+          title: "6. Font yang hanya diizinkan untuk penggunaan pribadi",
+          options: [
+            { value: "a", label: "Mengganti dengan font berlisensi penggunaan yang sesuai (misalnya lisensi komersial/organisasi/terbuka) atau mengurus lisensi yang tepat." },
+            { value: "b", label: "Tetap memakai font khusus penggunaan pribadi untuk publikasi luas tanpa izin tambahan." },
+            { value: "c", label: "Mengubah nama file font agar dianggap lisensi baru." }
+          ],
+          correct: "a",
+          rationale: "Lisensi perangkat lunak/font bersifat mengikat sesuai perjanjian lisensi; penggunaan di luar cakupan izin pribadi berisiko melanggar lisensi.",
+          saferStep: "Periksa EULA / dokumen lisensi font sebelum dipasang pada produksi video atau antarmuka aplikasi.",
+          refUrl: "https://www.dgip.go.id/",
+          refText: "Direktorat Jenderal Kekayaan Intelektual (DJKI)"
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: "q1",
+          topic: "SUS",
+          q: "Berapa jumlah pernyataan standar dalam instrumen System Usability Scale (SUS) dan skala penilaiannya?",
+          options: [
+            "5 pernyataan dengan skala 1–7",
+            "10 pernyataan dengan skala Likert 1–5",
+            "12 pernyataan dengan skala 1–4",
+            "15 pernyataan dengan skala 0–10"
+          ],
+          answer: 1,
+          explanation: "SUS terdiri atas 10 pernyataan standar yang dinilai responden menggunakan skala Likert 1 (Sangat Tidak Setuju) sampai 5 (Sangat Setuju)."
+        },
+        {
+          id: "q2",
+          topic: "SUS",
+          q: "Jika responden menjawab 4 pada pernyataan bernomor ganjil (misalnya pernyataan ke-1), berapa kontribusi skornya?",
+          options: ["4", "3", "2", "1"],
+          answer: 1,
+          explanation: "Untuk pernyataan nomor ganjil, rumus kontribusi skor adalah (jawaban - 1). Jadi 4 - 1 = 3."
+        },
+        {
+          id: "q3",
+          topic: "SUS",
+          q: "Jika responden menjawab 2 pada pernyataan bernomor genap (misalnya pernyataan ke-2: terlalu rumit), berapa kontribusi skornya?",
+          options: ["2", "5", "3", "4"],
+          answer: 2,
+          explanation: "Untuk pernyataan nomor genap, rumus kontribusi skor adalah (5 - jawaban). Jadi 5 - 2 = 3."
+        },
+        {
+          id: "q4",
+          topic: "SUS",
+          q: "Bagaimana cara memperoleh skor akhir SUS dari jumlah seluruh kontribusi skor 10 pernyataan?",
+          options: [
+            "Membagi jumlah kontribusi dengan 10 lalu kali 100",
+            "Mengalikan jumlah seluruh kontribusi skor dengan 2,5",
+            "Mengurangi jumlah kontribusi dengan 25",
+            "Menjumlahkan nilai mentah lalu membagi 2"
+          ],
+          answer: 1,
+          explanation: "Setiap item berkontribusi 0–4 (total maksimum 40). Mengalikan jumlah kontribusi dengan 2,5 menghasilkan skor pada rentang 0–100."
+        },
+        {
+          id: "q5",
+          topic: "SUS",
+          q: "Pernyataan mana yang paling tepat mengenai interpretasi skor SUS?",
+          options: [
+            "Skor SUS 75 berarti 75% pengguna pasti berhasil menyelesaikan semua tugas",
+            "Skor 68 adalah batas kelulusan mutlak yang berlaku sama untuk semua jenis sistem",
+            "Skor SUS bukan persentase; acuan sekitar 68 sering dipakai sebagai tolok ukur umum namun interpretasi harus mempertimbangkan konteks",
+            "Skor SUS di atas 50 menandakan tidak perlu lagi perbaikan antarmuka"
+          ],
+          answer: 2,
+          explanation: "Skor SUS bukan persentase. Angka ~68 sering menjadi acuan umum dalam literatur, tetapi bukan batas mutlak untuk semua sistem dan perlu ditafsirkan sesuai konteks."
+        },
+        {
+          id: "q6",
+          topic: "Hak Cipta",
+          q: "Apa perbedaan mendasar antara atribusi dan izin penggunaan?",
+          options: [
+            "Atribusi adalah mencantumkan kredit pencipta, sedangkan izin/lisensi menentukan hak dan batasan penggunaan karya",
+            "Atribusi otomatis memberikan hak komersial penuh atas semua karya",
+            "Izin penggunaan hanya berlaku untuk teks saja",
+            "Tidak ada perbedaan antara keduanya"
+          ],
+          answer: 0,
+          explanation: "Mencantumkan nama pencipta (atribusi) tidak otomatis memberi hak memakai karya jika lisensi atau izin tidak mengizinkannya."
+        },
+        {
+          id: "q7",
+          topic: "Hak Cipta",
+          q: "Lisensi Creative Commons manakah yang mensyaratkan atribusi dan membatasi penggunaan hanya untuk non-komersial?",
+          options: ["CC0", "CC BY", "CC BY-NC", "Domain Publik tanpa syarat"],
+          answer: 2,
+          explanation: "CC BY-NC berarti Attribution-NonCommercial: wajib atribusi dan tidak boleh digunakan untuk tujuan komersial."
+        },
+        {
+          id: "q8",
+          topic: "Hak Cipta",
+          q: "Apa arti syarat 'SA' (ShareAlike) pada lisensi seperti CC BY-SA?",
+          options: [
+            "Karya tidak boleh dibagikan ulang",
+            "Karya turunan harus dilisensikan di bawah ketentuan yang sama atau serupa",
+            "Hanya berlaku untuk perangkat lunak open source",
+            "Menghapus kewajiban mencantumkan pencipta"
+          ],
+          answer: 1,
+          explanation: "ShareAlike (SA) mengharuskan karya adaptasi/turunan dibagikan dengan lisensi yang sama."
+        },
+        {
+          id: "q9",
+          topic: "Hak Cipta",
+          q: "Regulasi nasional Indonesia yang mengatur hak cipta adalah...",
+          options: [
+            "UU Nomor 28 Tahun 2014 tentang Hak Cipta",
+            "UU Nomor 11 Tahun 2008 tentang ITE saja",
+            "Peraturan Menteri Pendidikan Nomor 28 Tahun 2014",
+            "UU Nomor 13 Tahun 2003"
+          ],
+          answer: 0,
+          explanation: "Di Indonesia, ketentuan pokok hak cipta diatur dalam Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta."
+        },
+        {
+          id: "q10",
+          topic: "Hak Cipta",
+          q: "Saat menyusun video multimedia, langkah manakah yang paling tepat sebelum memasukkan musik atau video pihak ketiga?",
+          options: [
+            "Menganggap semua berkas di internet bebas dipakai untuk tugas kuliah",
+            "Memeriksa ketentuan lisensi/izin penggunaan, kesesuaian tujuan, dan mencatat sumbernya",
+            "Menghapus metadata berkas agar aman",
+            "Menggunakan potongan kurang dari 5 detik tanpa memeriksa lisensi"
+          ],
+          answer: 1,
+          explanation: "Penggunaan aset yang aman dimulai dengan memeriksa lisensi atau izin penggunaan, memastikan sesuai tujuan, dan mencatat sumbernya."
+        }
+      ];
+
+      function defaultState() {
+        const today = new Date().toISOString().slice(0, 10);
+        return {
+          route: "beranda",
+          visitedRoutes: ["beranda"],
+          identity: {
+            nama: "",
+            nim: "",
+            kelompok: "",
+            matkul: "Multimedia (Semester 7)",
+            tanggal: today
+          },
+          susMode: "latihan",
+          susAnswers: {},
+          susCalculated: false,
+          susScore: null,
+          susSumContrib: null,
+          recommendations: ["", "", ""],
+          copyrightAnswers: {},
+          copyrightChecked: {},
+          lkm: {
+            nama: "",
+            nim: "",
+            kelompok: "",
+            matkul: "Multimedia (Semester 7)",
+            tanggal: today,
+            a1: "", a2: "", a3: "", a4: "", a5: "",
+            b1: "", b2: "", b3: "", b4: "",
+            c1: "", c2: "", c3: ""
+          },
+          quizThreshold: 70,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: null,
+          quizCorrectCount: null,
+          timerSeconds: 50 * 60,
+          timerRunning: true,
+          timerNotifiedEnd: false,
+          lastSavedAt: ""
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed, {
+            identity: Object.assign(defaultState().identity, parsed.identity || {}),
+            lkm: Object.assign(defaultState().lkm, parsed.lkm || {}),
+            susAnswers: parsed.susAnswers || {},
+            recommendations: Array.isArray(parsed.recommendations) ? parsed.recommendations : ["", "", ""],
+            copyrightAnswers: parsed.copyrightAnswers || {},
+            copyrightChecked: parsed.copyrightChecked || {},
+            quizAnswers: parsed.quizAnswers || {}
+          });
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        state.lastSavedAt = new Date().toLocaleString("id-ID");
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Abaikan jika kuota penyimpanan penuh
+        }
+      }
+
+      function showToast(msg, type = "info") {
+        const banner = document.getElementById("toastBanner");
+        const textEl = document.getElementById("toastMessage");
+        banner.className = "toast-banner show" + (type === "success" ? " success" : type === "warn" ? " warn" : "");
+        textEl.textContent = msg;
+      }
+
+      document.getElementById("btnToastClose").addEventListener("click", () => {
+        document.getElementById("toastBanner").className = "toast-banner";
+      });
+
+      // Navigation
+      function navigateTo(route) {
+        const valid = SCHEDULE_ITEMS.some((s) => s.route === route);
+        if (!valid) return;
+        state.route = route;
+        if (!state.visitedRoutes.includes(route)) {
+          state.visitedRoutes.push(route);
+        }
+        saveState();
+        renderAll();
+        document.getElementById("mainContent").focus();
+        const sidebar = document.getElementById("sidebarNav");
+        const toggle = document.getElementById("btnMenuToggle");
+        sidebar.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.route));
+      });
+
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.next));
+      });
+
+      document.getElementById("btnMenuToggle").addEventListener("click", function () {
+        const sidebar = document.getElementById("sidebarNav");
+        const isOpen = sidebar.classList.toggle("open");
+        this.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Timer (50 menit, tidak memaksa pindah halaman otomatis)
+      function formatTimer(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function renderTimer() {
+        document.getElementById("timerDisplay").textContent = formatTimer(state.timerSeconds);
+        document.getElementById("btnTimerToggle").textContent = state.timerRunning ? "Jeda" : "Lanjut";
+      }
+
+      setInterval(() => {
+        if (!state.timerRunning) return;
+        if (state.timerSeconds > 0) {
+          state.timerSeconds -= 1;
+          if (state.timerSeconds === 0 && !state.timerNotifiedEnd) {
+            state.timerNotifiedEnd = true;
+            showToast("Waktu sesi 50 menit telah mencapai 00:00. Anda tetap dapat menyelesaikan dan mencetak hasil tanpa terputus.", "warn");
+          }
+          renderTimer();
+          if (state.timerSeconds % 15 === 0) saveState();
+        }
+      }, 1000);
+
+      document.getElementById("btnTimerToggle").addEventListener("click", () => {
+        state.timerRunning = !state.timerRunning;
+        renderTimer();
+        saveState();
+      });
+
+      document.getElementById("btnTimerReset").addEventListener("click", () => {
+        state.timerSeconds = 50 * 60;
+        state.timerRunning = true;
+        state.timerNotifiedEnd = false;
+        renderTimer();
+        saveState();
+        showToast("Timer direset ke 50:00.", "info");
+      });
+
+      // Completion Checks
+      function isStageCompleted(route) {
+        if (route === "beranda") {
+          return Boolean(state.identity.nama.trim() && state.identity.nim.trim() && state.identity.kelompok.trim());
+        }
+        if (route === "materi-sus") {
+          return state.visitedRoutes.includes("materi-sus");
+        }
+        if (route === "simulasi-sus") {
+          return Boolean(state.susCalculated && state.susScore !== null);
+        }
+        if (route === "hak-cipta") {
+          return COPYRIGHT_CASES.every((c) => Boolean(state.copyrightChecked[c.id]));
+        }
+        if (route === "lkm") {
+          const l = state.lkm;
+          const fields = [l.a1, l.a2, l.a3, l.a4, l.a5, l.b1, l.b2, l.b3, l.b4, l.c1, l.c2, l.c3];
+          return fields.every((v) => v && v.trim().length > 0);
+        }
+        if (route === "kuis") {
+          return Boolean(state.quizSubmitted && state.quizScore !== null);
+        }
+        if (route === "hasil") {
+          return state.visitedRoutes.includes("hasil");
+        }
+        return false;
+      }
+
+      function renderProgressAndSchedule() {
+        let doneCount = 0;
+        SCHEDULE_ITEMS.forEach((item) => {
+          const done = isStageCompleted(item.route);
+          if (done) doneCount += 1;
+          const navBtn = document.querySelector(`.nav-btn[data-route="${item.route}"]`);
+          const badge = document.getElementById(`badge-${item.route}`);
+          if (navBtn) {
+            navBtn.classList.toggle("done", done);
+            navBtn.classList.toggle("active", state.route === item.route);
+          }
+          if (badge) {
+            badge.textContent = done ? "Selesai" : item.time;
+          }
+        });
+
+        const pct = Math.round((doneCount / SCHEDULE_ITEMS.length) * 100);
+        document.getElementById("progressText").textContent = `${doneCount}/7 Tahap (${pct}%)`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("progressBarEl").setAttribute("aria-valuenow", String(pct));
+
+        const tbody = document.getElementById("scheduleTableBody");
+        tbody.innerHTML = SCHEDULE_ITEMS.map((item) => {
+          const done = isStageCompleted(item.route);
+          return `
+            <tr>
+              <td><strong>${item.time}</strong></td>
+              <td>${item.dur}</td>
+              <td>${item.label}</td>
+              <td><span class="step-chip ${done ? "done" : "pending"}">${done ? "Selesai" : "Belum Selesai"}</span></td>
+              <td><button type="button" class="btn btn-outline" style="padding:0.35rem 0.65rem; font-size:0.82rem;" onclick="window.__vlabGo('${item.route}')">Buka</button></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      window.__vlabGo = navigateTo;
+
+      // Beranda & Identity
+      function syncIdentityInputs() {
+        document.getElementById("inpNama").value = state.identity.nama;
+        document.getElementById("inpNim").value = state.identity.nim;
+        document.getElementById("inpKelompok").value = state.identity.kelompok;
+        document.getElementById("inpMatkul").value = state.identity.matkul;
+        document.getElementById("inpTanggal").value = state.identity.tanggal;
+
+        document.getElementById("miniName").textContent = state.identity.nama.trim() || "Belum Diisi";
+        document.getElementById("miniMeta").textContent = `NIM: ${state.identity.nim.trim() || "-"} • Kelompok: ${state.identity.kelompok.trim() || "-"}`;
+      }
+
+      function saveIdentityFromForm(silent = false) {
+        state.identity.nama = document.getElementById("inpNama").value.trim();
+        state.identity.nim = document.getElementById("inpNim").value.trim();
+        state.identity.kelompok = document.getElementById("inpKelompok").value.trim();
+        state.identity.tanggal = document.getElementById("inpTanggal").value;
+
+        if (!state.lkm.nama) state.lkm.nama = state.identity.nama;
+        if (!state.lkm.nim) state.lkm.nim = state.identity.nim;
+        if (!state.lkm.kelompok) state.lkm.kelompok = state.identity.kelompok;
+        if (!state.lkm.tanggal && state.identity.tanggal) state.lkm.tanggal = state.identity.tanggal;
+
+        saveState();
+        syncIdentityInputs();
+        renderProgressAndSchedule();
+        if (!silent) {
+          showToast("Identitas mahasiswa berhasil disimpan.", "success");
+        }
+      }
+
+      document.getElementById("btnSaveIdentity").addEventListener("click", () => saveIdentityFromForm(false));
+      document.getElementById("btnStartLab").addEventListener("click", () => {
+        saveIdentityFromForm(true);
+        navigateTo("materi-sus");
+      });
+      document.getElementById("btnJumpHasil").addEventListener("click", () => {
+        saveIdentityFromForm(true);
+        navigateTo("hasil");
+      });
+
+      // Accordion
+      document.querySelectorAll(".accordion-trigger").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const panelId = this.dataset.acc;
+          const panel = document.getElementById(panelId);
+          const expanded = this.getAttribute("aria-expanded") === "true";
+          this.setAttribute("aria-expanded", String(!expanded));
+          panel.classList.toggle("open", !expanded);
+        });
+      });
+
+      function renderMateriSusTable() {
+        const tbody = document.getElementById("materiSusTableBody");
+        tbody.innerHTML = SUS_ITEMS.map((item) => {
+          const arah = item.positive ? "Pernyataan Ganjil" : "Pernyataan Genap";
+          const radios = [1, 2, 3, 4, 5].map((n) => `
+            <label class="likert-opt" title="${n} = ${SCALE_LABELS[n]}">
+              <input type="radio" name="preview_q${item.id}" value="${n}" /> ${n}
+            </label>
+          `).join("");
+          return `
+            <tr>
+              <td><strong>${item.id}</strong></td>
+              <td>${item.text}</td>
+              <td><span class="tag-item">${arah}</span></td>
+              <td><div class="likert-group">${radios}</div></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Simulasi SUS
+      function calcItemContribution(item, val) {
+        if (!val || val < 1 || val > 5) return null;
+        return item.positive ? (val - 1) : (5 - val);
+      }
+
+      function computeSusScore(answersObj) {
+        let total = 0;
+        for (const item of SUS_ITEMS) {
+          const raw = Number(answersObj[item.id]);
+          const contrib = calcItemContribution(item, raw);
+          if (contrib === null) return null;
+          total += contrib;
+        }
+        return {
+          sumContrib: total,
+          score: Number((total * 2.5).toFixed(2))
+        };
+      }
+
+      function interpretSus(score) {
+        if (score >= 80.3) {
+          return "Skor berada pada kategori tinggi dalam acuan umum literatur SUS (di atas ~68). Tetap tinjau konteks tugas spesifik dan pastikan tidak ada hambatan tersembunyi pada fitur tertentu.";
+        }
+        if (score >= 68) {
+          return "Skor berada di atas tolok ukur rata-rata umum (~68) dalam literatur SUS. Aplikasi cukup dapat diterima secara umum, namun tetap perlu menelaah bagian yang dikeluhkan pengguna seperti pencarian nilai dan pengunduhan materi.";
+        }
+        if (score >= 51) {
+          return "Skor berada di bawah acuan rata-rata umum (~68). Menunjukkan adanya hambatan usability yang perlu dievaluasi dan diperbaiki pada alur navigasi atau kejelasan antarmuka.";
+        }
+        return "Skor tergolong rendah dan memerlukan evaluasi menyeluruh serta perbaikan antarmuka sebelum dirilis lebih luas. Ingat bahwa skor ini bukan persentase pengguna yang puas.";
+      }
+
+      function renderSimSus() {
+        const isExample = state.susMode === "contoh";
+        document.getElementById("btnModeLatihan").setAttribute("aria-pressed", String(!isExample));
+        document.getElementById("btnModeLatihan").className = isExample ? "btn btn-outline" : "btn btn-navy";
+        document.getElementById("btnModeContoh").setAttribute("aria-pressed", String(isExample));
+        document.getElementById("btnModeContoh").className = isExample ? "btn btn-navy" : "btn btn-outline";
+        document.getElementById("exampleNotice").style.display = isExample ? "block" : "none";
+
+        const tbody = document.getElementById("simSusTableBody");
+        tbody.innerHTML = SUS_ITEMS.map((item) => {
+          const currentVal = Number(state.susAnswers[item.id]) || 0;
+          const contrib = calcItemContribution(item, currentVal);
+          const jenisLabel = item.positive ? "Ganjil" : "Genap";
+          const radios = [1, 2, 3, 4, 5].map((n) => `
+            <label class="likert-opt" title="${n} = ${SCALE_LABELS[n]}">
+              <input type="radio" name="sim_q${item.id}" value="${n}" ${currentVal === n ? "checked" : ""} aria-label="Pernyataan ${item.id}, nilai ${n} ${SCALE_LABELS[n]}" />
+              <span>${n}</span>
+            </label>
+          `).join("");
+
+          return `
+            <tr>
+              <td><strong>${item.id}</strong></td>
+              <td>${item.text}</td>
+              <td><span class="tag-item">${jenisLabel}</span></td>
+              <td><div class="likert-group">${radios}</div></td>
+              <td><strong>${contrib !== null ? contrib : "-"}</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll('input[type="radio"]').forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            const name = e.target.name;
+            const qId = Number(name.replace("sim_q", ""));
+            state.susAnswers[qId] = Number(e.target.value);
+
+            const auto = computeSusScore(state.susAnswers);
+            if (auto) {
+              state.susCalculated = true;
+              state.susSumContrib = auto.sumContrib;
+              state.susScore = auto.score;
+            } else {
+              state.susCalculated = false;
+              state.susSumContrib = null;
+              state.susScore = null;
+            }
+            saveState();
+            renderSimSus();
+            renderProgressAndSchedule();
+          });
+        });
+
+        document.getElementById("rec1").value = state.recommendations[0] || "";
+        document.getElementById("rec2").value = state.recommendations[1] || "";
+        document.getElementById("rec3").value = state.recommendations[2] || "";
+
+        if (state.susCalculated && state.susScore !== null) {
+          const formattedScore = String(state.susScore).replace(".", ",");
+          document.getElementById("susScoreDisplay").textContent = formattedScore;
+          document.getElementById("susMeterFill").style.width = `${Math.min(100, Math.max(0, state.susScore))}%`;
+          document.getElementById("susSumDetail").textContent = `Jumlah kontribusi: ${state.susSumContrib} × 2,5 = ${formattedScore} (skala 0–100, bukan persentase)`;
+          document.getElementById("susInterpretationText").textContent = interpretSus(state.susScore);
+        } else {
+          document.getElementById("susScoreDisplay").textContent = "-";
+          document.getElementById("susMeterFill").style.width = "0%";
+          document.getElementById("susSumDetail").textContent = "Jumlah kontribusi: - × 2,5 = -";
+          document.getElementById("susInterpretationText").textContent = "Lengkapi seluruh 10 pernyataan lalu klik \"Hitung Skor SUS\".";
+        }
+      }
+
+      document.getElementById("btnModeLatihan").addEventListener("click", () => {
+        state.susMode = "latihan";
+        state.susAnswers = {};
+        state.susCalculated = false;
+        state.susScore = null;
+        state.susSumContrib = null;
+        saveState();
+        renderSimSus();
+        renderProgressAndSchedule();
+        showToast("Mode Latihan aktif: silakan isi seluruh 10 pernyataan SUS.", "info");
+      });
+
+      document.getElementById("btnModeContoh").addEventListener("click", () => {
+        state.susMode = "contoh";
+        state.susAnswers = Object.assign({}, EXAMPLE_SUS_ANSWERS);
+        const res = computeSusScore(state.susAnswers);
+        state.susCalculated = true;
+        state.susSumContrib = res.sumContrib;
+        state.susScore = res.score;
+        if (!state.recommendations[0]) {
+          state.recommendations = [
+            "Menampilkan pintasan menu Nilai dan Unduh Materi secara jelas di halaman utama Kampus Digital.",
+            "Menambahkan label teks pada ikon navigasi serta fitur filter/pencarian berkas materi kuliah.",
+            "Melakukan uji coba tugas spesifik bersama mahasiswa baru dan lama untuk memvalidasi perbaikan."
+          ];
+        }
+        saveState();
+        renderSimSus();
+        renderProgressAndSchedule();
+        showToast("Mode Contoh dimuat (data simulasi pembelajaran).", "info");
+      });
+
+      document.getElementById("btnHitungSus").addEventListener("click", () => {
+        const res = computeSusScore(state.susAnswers);
+        if (!res) {
+          showToast("Mohon jawab seluruh 10 pernyataan SUS (skala 1–5) sebelum menghitung skor akhir.", "warn");
+          return;
+        }
+        state.susCalculated = true;
+        state.susSumContrib = res.sumContrib;
+        state.susScore = res.score;
+        saveState();
+        renderSimSus();
+        renderProgressAndSchedule();
+        showToast(`Skor SUS berhasil dihitung: ${String(res.score).replace(".", ",")} (rentang 0–100).`, "success");
+      });
+
+      document.getElementById("btnUlangiSus").addEventListener("click", () => {
+        state.susAnswers = {};
+        state.susCalculated = false;
+        state.susScore = null;
+        state.susSumContrib = null;
+        state.recommendations = ["", "", ""];
+        saveState();
+        renderSimSus();
+        renderProgressAndSchedule();
+        showToast("Simulasi SUS telah diulang.", "info");
+      });
+
+      ["rec1", "rec2", "rec3"].forEach((id, idx) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          state.recommendations[idx] = e.target.value;
+          saveState();
+        });
+      });
+
+      document.getElementById("btnSaveSusToLkm").addEventListener("click", () => {
+        const res = computeSusScore(state.susAnswers);
+        if (!res) {
+          showToast("Hitung skor SUS terlebih dahulu sebelum menyimpan hasil ke LKM.", "warn");
+          return;
+        }
+        state.susCalculated = true;
+        state.susSumContrib = res.sumContrib;
+        state.susScore = res.score;
+        state.recommendations = [
+          document.getElementById("rec1").value.trim(),
+          document.getElementById("rec2").value.trim(),
+          document.getElementById("rec3").value.trim()
+        ];
+
+        state.lkm.a3 = String(res.score).replace(".", ",");
+        if (!state.lkm.a4.trim()) {
+          state.lkm.a4 = interpretSus(res.score);
+        }
+        const recsText = state.recommendations.filter(Boolean).map((r, i) => `${i + 1}. ${r}`).join("\n");
+        if (recsText) {
+          state.lkm.a5 = recsText;
+        }
+        saveState();
+        syncLkmInputs();
+        showToast("Hasil simulasi SUS dan rekomendasi berhasil disalin ke LKM Bagian A.", "success");
+      });
+
+      // Hak Cipta Cases
+      function renderCopyrightCases() {
+        const container = document.getElementById("copyrightCasesContainer");
+        container.innerHTML = COPYRIGHT_CASES.map((c) => {
+          const chosen = state.copyrightAnswers[c.id] || "";
+          const checked = Boolean(state.copyrightChecked[c.id]);
+          const isCorrect = checked && chosen === c.correct;
+
+          const optsHtml = c.options.map((opt) => `
+            <label class="quiz-option">
+              <input type="radio" name="${c.id}" value="${opt.value}" ${chosen === opt.value ? "checked" : ""} />
+              <span>${opt.label}</span>
+            </label>
+          `).join("");
+
+          const fbClass = !checked ? "feedback-box" : (isCorrect ? "feedback-box show ok" : "feedback-box show bad");
+          const statusLabel = isCorrect ? "Status: Jawaban Tepat" : "Status: Perlu Diperbaiki";
+
+          return `
+            <div class="card" style="margin-bottom:0; border-color:var(--border);">
+              <h4 style="margin:0 0 0.5rem; color:var(--navy-800);">${c.title}</h4>
+              <div>${optsHtml}</div>
+              <div class="btn-row" style="margin-top:0.5rem;">
+                <button type="button" class="btn btn-navy" data-check-case="${c.id}">Periksa Jawaban</button>
+              </div>
+              <div class="${fbClass}" id="fb-${c.id}">
+                <strong>${statusLabel}</strong>
+                <p style="margin:0.35rem 0;"><strong>Penjelasan:</strong> ${c.rationale}</p>
+                <p style="margin:0.35rem 0;"><strong>Langkah yang lebih aman &amp; legal:</strong> ${c.saferStep}</p>
+                <p style="margin:0.35rem 0 0;"><strong>Referensi resmi:</strong> <a href="${c.refUrl}" target="_blank" rel="noopener noreferrer">${c.refText}</a></p>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll('input[type="radio"]').forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            state.copyrightAnswers[e.target.name] = e.target.value;
+            saveState();
+          });
+        });
+
+        container.querySelectorAll("[data-check-case]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const caseId = btn.dataset.checkCase;
+            const selected = state.copyrightAnswers[caseId];
+            if (!selected) {
+              showToast("Pilih salah satu tindakan terlebih dahulu sebelum memeriksa jawaban.", "warn");
+              return;
+            }
+            state.copyrightChecked[caseId] = true;
+            saveState();
+            renderCopyrightCases();
+            renderProgressAndSchedule();
+            const item = COPYRIGHT_CASES.find((x) => x.id === caseId);
+            if (selected === item.correct) {
+              showToast("Tindakan pada kasus hak cipta sudah tepat.", "success");
+            } else {
+              showToast("Jawaban perlu diperbaiki—baca penjelasan dan langkah aman yang disarankan.", "warn");
+            }
+          });
+        });
+      }
+
+      // LKM
+      const LKM_FIELD_IDS = [
+        ["lkmNama", "nama"], ["lkmNim", "nim"], ["lkmKelompok", "kelompok"], ["lkmMatkul", "matkul"], ["lkmTanggal", "tanggal"],
+        ["lkmA1", "a1"], ["lkmA2", "a2"], ["lkmA3", "a3"], ["lkmA4", "a4"], ["lkmA5", "a5"],
+        ["lkmB1", "b1"], ["lkmB2", "b2"], ["lkmB3", "b3"], ["lkmB4", "b4"],
+        ["lkmC1", "c1"], ["lkmC2", "c2"], ["lkmC3", "c3"]
+      ];
+
+      function syncLkmInputs() {
+        LKM_FIELD_IDS.forEach(([elId, key]) => {
+          const el = document.getElementById(elId);
+          if (el) el.value = state.lkm[key] || "";
+        });
+      }
+
+      LKM_FIELD_IDS.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.addEventListener("input", (e) => {
+            state.lkm[key] = e.target.value;
+            saveState();
+          });
+        }
+      });
+
+      document.getElementById("btnSaveLkm").addEventListener("click", () => {
+        LKM_FIELD_IDS.forEach(([elId, key]) => {
+          state.lkm[key] = document.getElementById(elId).value;
+        });
+        saveState();
+        renderProgressAndSchedule();
+        showToast("Jawaban LKM disimpan ke penyimpanan lokal peramban.", "success");
+      });
+
+      document.getElementById("btnCheckLkm").addEventListener("click", () => {
+        const requiredKeys = [
+          ["nama", "Nama Mahasiswa"], ["nim", "NIM"], ["kelompok", "Kelas / Kelompok"],
+          ["a1", "Bagian A #1"], ["a2", "Bagian A #2"], ["a3", "Bagian A #3"], ["a4", "Bagian A #4"], ["a5", "Bagian A #5"],
+          ["b1", "Bagian B #1"], ["b2", "Bagian B #2"], ["b3", "Bagian B #3"], ["b4", "Bagian B #4"],
+          ["c1", "Bagian C #1"], ["c2", "Bagian C #2"], ["c3", "Bagian C #3"]
+        ];
+        const missing = requiredKeys.filter(([k]) => !(state.lkm[k] || "").trim()).map(([, label]) => label);
+        const box = document.getElementById("lkmCompletenessBox");
+        if (missing.length === 0) {
+          box.className = "feedback-box show ok";
+          box.innerHTML = "<strong>Kelengkapan LKM: Lengkap.</strong> Seluruh identitas dan pertanyaan Bagian A, B, dan C telah terisi.";
+        } else {
+          box.className = "feedback-box show bad";
+          box.innerHTML = `<strong>Kelengkapan LKM: Belum Lengkap (${missing.length} bagian kosong).</strong> Bagian yang belum terisi: ${missing.join(", ")}.`;
+        }
+        renderProgressAndSchedule();
+      });
+
+      document.getElementById("btnExportLkmTxt").addEventListener("click", () => {
+        const l = state.lkm;
+        const lines = [
+          "LEMBAR KERJA MAHASISWA (LKM)",
+          "VIRTUAL LAB MULTIMEDIA: USABILITY TESTING & COPYRIGHT",
+          "----------------------------------------------------",
+          `Nama: ${l.nama || "-"}`,
+          `NIM: ${l.nim || "-"}`,
+          `Kelas/Kelompok: ${l.kelompok || "-"}`,
+          `Mata Kuliah: ${l.matkul || "Multimedia (Semester 7)"}`,
+          `Tanggal: ${l.tanggal || "-"}`,
+          "",
+          "BAGIAN A — ANALISIS KASUS SUS",
+          `1. Tujuan SUS: ${l.a1 || "-"}`,
+          `2. Masalah usability: ${l.a2 || "-"}`,
+          `3. Skor SUS: ${l.a3 || "-"}`,
+          `4. Makna skor: ${l.a4 || "-"}`,
+          `5. Tiga rekomendasi perbaikan: ${l.a5 || "-"}`,
+          "",
+          "BAGIAN B — ANALISIS HAK CIPTA",
+          `1. Aset berpotensi melanggar hak cipta: ${l.b1 || "-"}`,
+          `2. Perbedaan atribusi dan izin penggunaan: ${l.b2 || "-"}`,
+          `3. Cara memeriksa lisensi: ${l.b3 || "-"}`,
+          `4. Tiga langkah penggunaan legal: ${l.b4 || "-"}`,
+          "",
+          "BAGIAN C — REFLEKSI",
+          `1. Hal terpenting: ${l.c1 || "-"}`,
+          `2. Peran SUS dalam pengembangan: ${l.c2 || "-"}`,
+          `3. Pentingnya hak cipta di multimedia: ${l.c3 || "-"}`
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `LKM_${(l.nim || "Mahasiswa").replace(/[^a-zA-Z0-9_-]/g, "_")}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Berkas teks (.txt) LKM berhasil diunduh.", "success");
+      });
+
+      document.getElementById("btnPrintLkm").addEventListener("click", () => {
+        navigateTo("lkm");
+        window.print();
+      });
+
+      // Kuis Evaluasi
+      function renderQuiz() {
+        document.getElementById("passingThreshold").value = state.quizThreshold;
+        const container = document.getElementById("quizQuestionsContainer");
+
+        container.innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+          const picked = state.quizAnswers[item.id];
+          const hasPicked = typeof picked === "number";
+          const isRight = hasPicked && picked === item.answer;
+
+          const optsHtml = item.options.map((optText, optIdx) => `
+            <label class="quiz-option">
+              <input type="radio" name="${item.id}" value="${optIdx}" ${picked === optIdx ? "checked" : ""} />
+              <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${optText}</span>
+            </label>
+          `).join("");
+
+          let fbHtml = "";
+          if (hasPicked) {
+            const cls = isRight ? "feedback-box show ok" : "feedback-box show bad";
+            const rightLetter = String.fromCharCode(65 + item.answer);
+            fbHtml = `
+              <div class="${cls}">
+                <strong>${isRight ? "Benar (+10 poin)" : `Belum Tepat (0 poin) — Jawaban benar: ${rightLetter}`}</strong>
+                <p style="margin:0.3rem 0 0;">${item.explanation}</p>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <span class="tag-item">Topik: ${item.topic} &bull; 10 Poin</span>
+              </div>
+              <h4 style="margin:0 0 0.6rem; color:var(--navy-800);">${idx + 1}. ${item.q}</h4>
+              <div>${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll('input[type="radio"]').forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            state.quizAnswers[e.target.name] = Number(e.target.value);
+            saveState();
+            renderQuiz();
+          });
+        });
+
+        const summaryCard = document.getElementById("quizSummaryCard");
+        if (state.quizSubmitted && state.quizScore !== null) {
+          summaryCard.style.display = "block";
+          const passed = state.quizScore >= Number(state.quizThreshold);
+          document.getElementById("quizScoreText").textContent = `Nilai Akhir: ${state.quizScore} / 100 (Benar: ${state.quizCorrectCount} dari ${QUIZ_QUESTIONS.length} soal)`;
+          document.getElementById("quizStatusText").innerHTML = `Status Hasil Belajar (Ambang Batas: ${state.quizThreshold}): <strong style="color:${passed ? "var(--success-text)" : "var(--danger-text)"};">${passed ? "Memenuhi Ambang Batas" : "Perlu Pengulangan / Penguatan Materi"}</strong>`;
+        } else {
+          summaryCard.style.display = "none";
+        }
+      }
+
+      document.getElementById("passingThreshold").addEventListener("change", (e) => {
+        const val = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+        state.quizThreshold = val;
+        saveState();
+        renderQuiz();
+      });
+
+      document.getElementById("quizForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const unanswered = QUIZ_QUESTIONS.filter((q) => typeof state.quizAnswers[q.id] !== "number");
+        if (unanswered.length > 0) {
+          showToast(`Masih ada ${unanswered.length} soal yang belum dijawab. Lengkapi semua soal sebelum menilai kuis.`, "warn");
+          return;
+        }
+        let correct = 0;
+        QUIZ_QUESTIONS.forEach((q) => {
+          if (state.quizAnswers[q.id] === q.answer) correct += 1;
+        });
+        state.quizCorrectCount = correct;
+        state.quizScore = correct * 10;
+        state.quizSubmitted = true;
+        saveState();
+        renderQuiz();
+        renderProgressAndSchedule();
+        showToast(`Kuis dinilai: ${state.quizScore} / 100 (${correct}/10 benar).`, "success");
+      });
+
+      document.getElementById("btnResetQuiz").addEventListener("click", () => {
+        state.quizAnswers = {};
+        state.quizSubmitted = false;
+        state.quizScore = null;
+        state.quizCorrectCount = null;
+        saveState();
+        renderQuiz();
+        renderProgressAndSchedule();
+        showToast("Kuis direset. Silakan kerjakan kembali.", "info");
+      });
+
+      // Hasil Praktikum (Laporan 9 Bagian)
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderReport() {
+        const container = document.getElementById("reportContainer");
+        const id = state.identity;
+        const l = state.lkm;
+
+        const susText = state.susCalculated && state.susScore !== null
+          ? `Skor SUS: <strong>${esc(String(state.susScore).replace(".", ","))}</strong> / 100 (Mode: ${esc(state.susMode === "contoh" ? "Contoh Simulasi" : "Latihan")}). ${esc(interpretSus(state.susScore))}`
+          : "Belum ada hasil perhitungan SUS yang tersimpan pada simulasi.";
+
+        const recsList = state.recommendations.filter((r) => r && r.trim());
+        const recsHtml = recsList.length > 0
+          ? `<ol>${recsList.map((r) => `<li>${esc(r)}</li>`).join("")}</ol>`
+          : "<p>Belum ada rekomendasi perbaikan yang diisikan.</p>";
+
+        const checkedCasesCount = COPYRIGHT_CASES.filter((c) => state.copyrightChecked[c.id]).length;
+        const correctCasesCount = COPYRIGHT_CASES.filter((c) => state.copyrightChecked[c.id] && state.copyrightAnswers[c.id] === c.correct).length;
+
+        const quizSummaryHtml = state.quizSubmitted && state.quizScore !== null
+          ? `<p>Nilai Kuis: <strong>${state.quizScore} / 100</strong> (${state.quizCorrectCount} dari 10 jawaban benar; ambang batas dosen: ${state.quizThreshold}).</p>`
+          : "<p>Kuis belum dinilai.</p>";
+
+        const stageStatusRows = SCHEDULE_ITEMS.map((item) => {
+          const done = isStageCompleted(item.route);
+          return `<li><strong>${esc(item.label)}:</strong> ${done ? "Selesai" : "Belum Selesai"}</li>`;
+        }).join("");
+
+        const generatedTime = new Date().toLocaleString("id-ID");
+
+        container.innerHTML = `
+          <div class="card">
+            <h3>Identitas Mahasiswa &amp; Status Penyelesaian</h3>
+            <p style="margin-top:0;"><strong>Nama:</strong> ${esc(id.nama || l.nama || "-")} &bull; <strong>NIM:</strong> ${esc(id.nim || l.nim || "-")} &bull; <strong>Kelas/Kelompok:</strong> ${esc(id.kelompok || l.kelompok || "-")}</p>
+            <p><strong>Mata Kuliah:</strong> ${esc(id.matkul || "Multimedia (Semester 7)")} &bull; <strong>Tanggal Praktikum:</strong> ${esc(id.tanggal || l.tanggal || "-")} &bull; <strong>Waktu Tampilan Laporan:</strong> ${esc(generatedTime)}</p>
+            <ul style="margin-bottom:0;">${stageStatusRows}</ul>
+          </div>
+
+          <div class="card">
+            <h3>1. Judul Praktikum</h3>
+            <p style="margin:0;">VIRTUAL LAB MULTIMEDIA: USABILITY TESTING &amp; COPYRIGHT — Pengujian Usability dengan System Usability Scale (SUS) dan Penerapan Hak Cipta Digital.</p>
+          </div>
+
+          <div class="card">
+            <h3>2. Tujuan</h3>
+            <p style="margin:0;">Memahami dan mempraktikkan pengukuran persepsi usability menggunakan instrumen SUS (10 pernyataan, skala 1–5, rumus skor 0–100, serta interpretasi kontekstual) dan penerapan prinsip hak cipta serta lisensi aset multimedia digital dalam sesi 50 menit.</p>
+          </div>
+
+          <div class="card">
+            <h3>3. Dasar Teori Singkat</h3>
+            <p style="margin:0;">System Usability Scale (SUS) menilai persepsi usability melalui 10 pernyataan (ganjil positif, genap negatif) dengan skor akhir 0–100 (bukan persentase). Pada ranah multimedia, penggunaan aset seperti foto, audio, video, ikon, dan font harus memperhatikan hak cipta, lisensi (termasuk Creative Commons), atribusi, izin penggunaan, dan UU Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+          </div>
+
+          <div class="card">
+            <h3>4. Langkah Kerja</h3>
+            <p style="margin:0;">Mahasiswa mengisi identitas, mempelajari modul SUS, mengerjakan simulasi SUS pada kasus Kampus Digital, menganalisis kasus hak cipta video promosi kampus, mengisi LKM digital, mengerjakan kuis evaluasi, dan meninjau laporan hasil praktikum.</p>
+          </div>
+
+          <div class="card">
+            <h3>5. Hasil Simulasi SUS &amp; Analisis Usability</h3>
+            <p style="margin-top:0;">${susText}</p>
+            <p><strong>Ringkasan Analisis Kasus (LKM A.2 &amp; A.4):</strong> ${esc(l.a2 || "-")} | ${esc(l.a4 || "-")}</p>
+            <div><strong>Rekomendasi Perbaikan Usability:</strong>${recsHtml}</div>
+          </div>
+
+          <div class="card">
+            <h3>6. Analisis Hak Cipta</h3>
+            <p style="margin-top:0;">Kasus diperiksa: <strong>${checkedCasesCount} / ${COPYRIGHT_CASES.length}</strong> (pilihan sesuai rekomendasi pada pemeriksaan: <strong>${correctCasesCount} / ${COPYRIGHT_CASES.length}</strong>).</p>
+            <p style="margin-bottom:0;"><strong>Ringkasan Analisis LKM (Bagian B):</strong> Aset berisiko: ${esc(l.b1 || "-")} &bull; Perbedaan atribusi &amp; izin: ${esc(l.b2 || "-")} &bull; Langkah legal: ${esc(l.b4 || "-")}</p>
+          </div>
+
+          <div class="card">
+            <h3>7. Jawaban LKM</h3>
+            <p><strong>A.1 Tujuan SUS:</strong> ${esc(l.a1 || "-")}</p>
+            <p><strong>A.2 Masalah Usability:</strong> ${esc(l.a2 || "-")}</p>
+            <p><strong>A.3 Skor SUS:</strong> ${esc(l.a3 || "-")}</p>
+            <p><strong>A.4 Makna Skor:</strong> ${esc(l.a4 || "-")}</p>
+            <p><strong>A.5 Rekomendasi:</strong> ${esc(l.a5 || "-")}</p>
+            <p><strong>B.1 Aset Berpotensi Bermasalah:</strong> ${esc(l.b1 || "-")}</p>
+            <p><strong>B.2 Atribusi vs Izin:</strong> ${esc(l.b2 || "-")}</p>
+            <p><strong>B.3 Memeriksa Lisensi:</strong> ${esc(l.b3 || "-")}</p>
+            <p><strong>B.4 Langkah Legal:</strong> ${esc(l.b4 || "-")}</p>
+          </div>
+
+          <div class="card">
+            <h3>8. Hasil Kuis</h3>
+            ${quizSummaryHtml}
+          </div>
+
+          <div class="card">
+            <h3>9. Kesimpulan &amp; Refleksi Mahasiswa</h3>
+            <p><strong>Refleksi C.1 (Hal terpenting):</strong> ${esc(l.c1 || "-")}</p>
+            <p><strong>Refleksi C.2 (SUS dalam pengembangan):</strong> ${esc(l.c2 || "-")}</p>
+            <p style="margin-bottom:0;"><strong>Refleksi C.3 (Pentingnya hak cipta):</strong> ${esc(l.c3 || "-")}</p>
+          </div>
+        `;
+      }
+
+      document.getElementById("btnPrintReport").addEventListener("click", () => {
+        navigateTo("hasil");
+        window.print();
+      });
+
+      document.getElementById("btnSavePdfReport").addEventListener("click", () => {
+        navigateTo("hasil");
+        showToast("Gunakan opsi 'Simpan sebagai PDF / Save as PDF' pada dialog cetak peramban.", "info");
+        window.print();
+      });
+
+      document.getElementById("btnBackDashboard").addEventListener("click", () => navigateTo("beranda"));
+
+      document.getElementById("btnResetAllLab").addEventListener("click", () => {
+        if (!confirm("Ulangi seluruh praktikum dan hapus data tersimpan sementara di peramban?")) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Abaikan
+        }
+        state = defaultState();
+        saveState();
+        renderAll();
+        navigateTo("beranda");
+        showToast("Seluruh data praktikum telah direset.", "info");
+      });
+
+      function renderAll() {
+        document.querySelectorAll(".page-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `sec-${state.route}`);
+        });
+        syncIdentityInputs();
+        renderProgressAndSchedule();
+        renderSimSus();
+        renderCopyrightCases();
+        syncLkmInputs();
+        renderQuiz();
+        renderReport();
+        renderTimer();
+      }
+
+      renderMateriSusTable();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
